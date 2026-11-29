@@ -19,8 +19,10 @@ cd examples/server && pnpm start
 **Terminal 2: Start the Next.js dev server** (new terminal, repo root):
 
 ```bash
-cd examples/nextjs && pnpm dev
+cd examples/nextjs && pnpm install --ignore-workspace && pnpm dev
 ```
+
+This example sits outside the pnpm workspace and uses the published `@eudi-verify/react` from npm, with its own lockfile. CI does not build it.
 
 Open http://localhost:3001
 

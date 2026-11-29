@@ -125,10 +125,10 @@ See [examples/html-vanilla](../examples/html-vanilla/), [examples/react](../exam
 ### Server-rendered frameworks (Next.js)
 
 `<eudi-verify>` is a custom element, and custom elements only exist in the
-browser — the class extends `HTMLElement`, which is undefined in Node.js.
+browser: the class extends `HTMLElement`, which is undefined in Node.js.
 Frameworks that render on the server (Next.js App Router, and SSR setups
 generally) will crash if that module is evaluated during a server render
-pass, even inside a component marked `'use client'` — `'use client'` only
+pass, even inside a component marked `'use client'`: `'use client'` only
 controls hydration, not whether Next.js still does an initial server render
 of that component.
 
@@ -147,7 +147,7 @@ const VerifyWidget = dynamic(() => import("./verify-widget"), {
 ```
 
 The component doing the actual `<EudiVerify>` usage (`./verify-widget` above)
-stays a normal client component — the `dynamic(..., { ssr: false })` wrapper
+stays a normal client component: the `dynamic(..., { ssr: false })` wrapper
 is the only SSR-specific code needed. See
 [examples/nextjs](../examples/nextjs/) for the full pattern, including where
 this split happens relative to the page's Server Component shell.
